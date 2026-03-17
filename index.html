@@ -3,17 +3,60 @@
 <head>
     <title>🔒 Secure Access Required</title>
     <style>
-        body { background-color: black; color: lime; font-family: monospace; text-align: center; padding-top: 80px; }
-        input, button { background: black; color: lime; border: 1px solid lime; padding: 10px; margin-top: 10px; cursor: pointer; font-weight: bold; }
-        .hidden { display: none; }
-        #typing { width: 80%; margin: auto; white-space: pre-line; text-align: left; }
+        body {
+            background-color: black;
+            color: purple;
+            font-family: monospace;
+            text-align: center;
+            padding-top: 80px;
+            animation: flicker 0.1s infinite alternate;
+        }
 
-        /* Countdown dots animation */
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            100% { opacity: 1; }
+        }
+
+        input, button {
+            background: black;
+            color: purple;
+            border: 1px solid lime;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden { display: none; }
+
+        #typing {
+            width: 80%;
+            margin: auto;
+            white-space: pre-line;
+            text-align: left;
+        }
+
+        /* Glitch */
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red, -2px 0 blue; }
+            20% { text-shadow: -2px 0 red, 2px 0 blue; }
+            40% { text-shadow: 2px 2px red, -2px -2px blue; }
+            60% { text-shadow: -2px -2px red, 2px 2px blue; }
+            80% { text-shadow: 2px 0 red, -2px 0 blue; }
+            100% { text-shadow: none; }
+        }
+
+        /* Decrypt animation */
         .dots::after {
             content: '';
-            animation: blink 1s infinite;
+            animation: dots 1s infinite;
         }
-        @keyframes blink {
+
+        @keyframes dots {
             0% { content: ''; }
             25% { content: '.'; }
             50% { content: '..'; }
@@ -24,36 +67,34 @@
 </head>
 <body>
 
-<!-- Login section -->
+<!-- LOGIN -->
 <div id="login">
-    <h1>🔒 Secure System</h1>
+    <h1 class="glitch">🔒 Secure System</h1>
     <p>Enter Password to Continue</p>
-    <input type="password" id="password" placeholder="Enter password">
+    <input type="password" id="password">
     <br>
     <button onclick="checkPassword()">LOGIN</button>
 </div>
 
-<!-- Countdown -->
-<div id="countdown" class="hidden">
-    <p id="timer" class="dots">Decrypting message in: 5</p>
+<!-- DECRYPTING -->
+<div id="decrypt" class="hidden">
+    <h2 class="glitch dots">Decrypting message</h2>
 </div>
 
-<!-- Decryption / typing section -->
-<div id="loading" class="hidden">
-    <h1>ACCESS GRANTED</h1>
+<!-- MESSAGE -->
+<div id="final" class="hidden">
+    <h1 class="glitch">ACCESS GRANTED</h1>
     <p id="typing"></p>
+    <h3 id="end" class="hidden">✔ SYSTEM COMPLETE</h3>
 </div>
 
-<!-- Background music -->
+<!-- MUSIC -->
 <audio id="bgMusic" src="mySong.mp3"></audio>
 
 <script>
 const correctPassword = "birthday";
-const message = `Decrypting message...
 
-...
-
-🎉 HAPPY BIRTHDAY 🎉
+const message = `🎉 HAPPY BIRTHDAY 🎉
 
 I’ve been meaning to say this for a long time… You’ve been like a father to me in every way that matters—even from far away.
 
@@ -74,46 +115,39 @@ let i = 0;
 
 function checkPassword() {
     let input = document.getElementById("password").value;
+
     if(input === correctPassword) {
         document.getElementById("login").style.display = "none";
-        document.getElementById("countdown").classList.remove("hidden");
+        document.getElementById("decrypt").classList.remove("hidden");
 
-        // Play music after user action
+        // play music (after click = allowed)
         let music = document.getElementById("bgMusic");
-        music.play().catch(() => { alert("Tap anywhere to start music 🎵"); });
+        music.play().catch(() => {});
 
-        startCountdown(5); // countdown in seconds
+        // show decrypt animation briefly
+        setTimeout(() => {
+            document.getElementById("decrypt").classList.add("hidden");
+            document.getElementById("final").classList.remove("hidden");
+            typeMessage();
+        }, 2500);
+
     } else {
         alert("ACCESS DENIED");
     }
 }
 
-// Countdown with animated dots
-function startCountdown(seconds) {
-    let timerEl = document.getElementById("timer");
-    let interval = setInterval(() => {
-        timerEl.textContent = `Decrypting message in: ${seconds}`;
-        seconds--;
-        if(seconds < 0){
-            clearInterval(interval);
-            document.getElementById("countdown").classList.add("hidden");
-            document.getElementById("loading").classList.remove("hidden");
-            typeMessage();
-        }
-    }, 1000);
-}
-
-// Typing effect
 function typeMessage() {
     let typingDiv = document.getElementById("typing");
+
     let interval = setInterval(() => {
         if(i < message.length){
             typingDiv.innerHTML += message.charAt(i);
             i++;
         } else {
             clearInterval(interval);
+            document.getElementById("end").classList.remove("hidden");
         }
-    }, 40);
+    }, 35);
 }
 </script>
 
