@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔒 Secure Access Required</title>
+    <style>
+        body { background-color: black; color: lime; font-family: monospace; text-align: center; padding-top: 80px; }
+        input, button { background: black; color: lime; border: 1px solid lime; padding: 10px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+        .hidden { display: none; }
+        #typing { width: 80%; margin: auto; white-space: pre-line; text-align: left; }
+
+        /* Countdown dots animation */
+        .dots::after {
+            content: '';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login section -->
+<div id="login">
+    <h1>🔒 Secure System</h1>
+    <p>Enter Password to Continue</p>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="checkPassword()">LOGIN</button>
+</div>
+
+<!-- Countdown -->
+<div id="countdown" class="hidden">
+    <p id="timer" class="dots">Decrypting message in: 5</p>
+</div>
+
+<!-- Decryption / typing section -->
+<div id="loading" class="hidden">
+    <h1>ACCESS GRANTED</h1>
+    <p id="typing"></p>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" src="mySong.mp3"></audio>
+
+<script>
+const correctPassword = "birthday";
+const message = `Decrypting message...
+
+...
+
+🎉 HAPPY BIRTHDAY 🎉
+
+I’ve been meaning to say this for a long time… You’ve been like a father to me in every way that matters—even from far away.
+
+You’ve taught me lessons I’ll carry forever. Your guidance, words, and just knowing you're there have meant more to me than I can explain. Even though you've been far, you still manage to support my mother, brother, and me, and I will be forever grateful.
+
+Thank you for your patience, your advice, your jokes, your care, and just for being the kind of person who shows up no matter what. You’ve shaped so much of who I am today, and I’m incredibly grateful.
+
+I hope today reminds you of how important and special you are, not just by me, but by everyone lucky enough to know you. You deserve every bit of happiness, love, and joy today and always.
+
+
+You’ve made a bigger impact on my life than I can ever fully explain.
+
+I appreciate you more than I say.
+
+— From someone who really cares about you, Princess Blessings ❤️
+
+let i = 0;
+
+function checkPassword() {
+    let input = document.getElementById("password").value;
+    if(input === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("countdown").classList.remove("hidden");
+
+        // Play music after user action
+        let music = document.getElementById("bgMusic");
+        music.play().catch(() => { alert("Tap anywhere to start music 🎵"); });
+
+        startCountdown(5); // countdown in seconds
+    } else {
+        alert("ACCESS DENIED");
+    }
+}
+
+// Countdown with animated dots
+function startCountdown(seconds) {
+    let timerEl = document.getElementById("timer");
+    let interval = setInterval(() => {
+        timerEl.textContent = `Decrypting message in: ${seconds}`;
+        seconds--;
+        if(seconds < 0){
+            clearInterval(interval);
+            document.getElementById("countdown").classList.add("hidden");
+            document.getElementById("loading").classList.remove("hidden");
+            typeMessage();
+        }
+    }, 1000);
+}
+
+// Typing effect
+function typeMessage() {
+    let typingDiv = document.getElementById("typing");
+    let interval = setInterval(() => {
+        if(i < message.length){
+            typingDiv.innerHTML += message.charAt(i);
+            i++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 40);
+}
+</script>
+
+</body>
+</html>
